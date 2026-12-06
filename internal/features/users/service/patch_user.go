@@ -7,7 +7,7 @@ import (
 	core_domain "github.com/minorytanaka/todoapp-golang/internal/core/domain"
 )
 
-func (s UsersService) PatchUser(
+func (s *UsersService) PatchUser(
 	ctx context.Context,
 	id int,
 	patch core_domain.UserPatch,
