@@ -18,8 +18,8 @@ type UsersRepository interface {
 
 	GetUsers(
 		ctx context.Context,
-		limit *int,
-		offset *int,
+		limit int,
+		offset int,
 	) ([]core_domain.User, error)
 
 	GetUser(
