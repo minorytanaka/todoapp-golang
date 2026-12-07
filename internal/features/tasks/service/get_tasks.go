@@ -14,21 +14,38 @@ func (s *TasksService) GetTasks(
 	limit *int,
 	offset *int,
 ) ([]core_domain.Task, error) {
-	if limit != nil && *limit < 0 {
+	const (
+		defaultLimit  = 20
+		maxLimit      = 50
+		defaultOffset = 0
+		maxOffset     = 10_000
+	)
+
+	l := defaultLimit
+	if limit != nil {
+		l = *limit
+	}
+	if l < 1 || l > maxLimit {
 		return nil, fmt.Errorf(
-			"limit must be non-negative: %w",
+			"limit must be between 1 and %d: %w",
+			maxLimit,
 			core_errors.ErrInvalidArgument,
 		)
 	}
 
-	if offset != nil && *offset < 0 {
+	o := defaultOffset
+	if offset != nil {
+		o = *offset
+	}
+	if o < 0 || o > maxOffset {
 		return nil, fmt.Errorf(
-			"offset must be non-negative: %w",
+			"offset must be between 0 and %d: %w",
+			maxOffset,
 			core_errors.ErrInvalidArgument,
 		)
 	}
 
-	tasks, err := s.tasksRepository.GetTasks(ctx, userID, limit, offset)
+	tasks, err := s.tasksRepository.GetTasks(ctx, userID, l, o)
 	if err != nil {
 		return nil, fmt.Errorf("get tasks from repository: %w", err)
 	}

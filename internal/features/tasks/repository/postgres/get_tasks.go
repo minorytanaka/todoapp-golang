@@ -10,8 +10,8 @@ import (
 func (r *TasksRepository) GetTasks(
 	ctx context.Context,
 	userID *int,
-	limit *int,
-	offset *int,
+	limit int,
+	offset int,
 ) ([]core_domain.Task, error) {
 	ctx, cancel := context.WithTimeout(ctx, r.pool.OpTimeout())
 	defer cancel()
