@@ -50,5 +50,5 @@ func (h *TasksHTTPHandler) CreateTask(rw http.ResponseWriter, r *http.Request) {
 
 	response := CreateTaskResponse(taskDTOFromDomain(taskDomain))
 
-	responseHandler.JSONResponse(response, http.StatusOK)
+	responseHandler.JSONResponse(response, http.StatusCreated)
 }

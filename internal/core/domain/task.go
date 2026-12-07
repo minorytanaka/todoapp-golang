@@ -61,7 +61,6 @@ func NewTaskUninitialized(
 
 func (t *Task) Validate() error {
 	titleLen := len([]rune(t.Title))
-	fmt.Println(titleLen)
 	if titleLen < 1 || titleLen > 100 {
 		return fmt.Errorf(
 			"invalid `Title` len: %d: %w",
