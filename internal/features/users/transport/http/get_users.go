@@ -19,8 +19,8 @@ type GetUsersResponse []UserDTOResponse
 // @Param        limit  query int false                    "Размер страницы с пользователями"
 // @Param        offset query int false                    "Смещение страницы с пользователями"
 // @Success 200  {object} GetUsersResponse                 "Успешное получение списка пользователей"
-// @Success 400  {object} core_http_response.ErrorResponse "Bad request"
-// @Success 500  {object} core_http_response.ErrorResponse "Internal server error"
+// @Failure 400  {object} core_http_response.ErrorResponse "Bad request"
+// @Failure 500  {object} core_http_response.ErrorResponse "Internal server error"
 // @Router       /users [get]
 func (h *UsersHTTPHandler) GetUsers(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()

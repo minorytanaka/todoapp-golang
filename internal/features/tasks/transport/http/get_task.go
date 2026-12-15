@@ -17,9 +17,9 @@ type GetTaskResponse TaskDTOResponse
 // @Produce     json
 // @Param       id path int true                              "ID получаемой задачи"
 // @Success     200 {object} GetTaskResponse                  "Задача успешно найдена"
-// @Success     400 {object} core_http_response.ErrorResponse "Bad request"
-// @Success     404 {object} core_http_response.ErrorResponse "User not found"
-// @Success     500 {object} core_http_response.ErrorResponse "Internal server error"
+// @Failure     400 {object} core_http_response.ErrorResponse "Bad request"
+// @Failure     404 {object} core_http_response.ErrorResponse "User not found"
+// @Failure     500 {object} core_http_response.ErrorResponse "Internal server error"
 // @Router      /tasks/{id} [get]
 func (h *TasksHTTPHandler) GetTask(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
