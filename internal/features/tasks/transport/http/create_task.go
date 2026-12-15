@@ -24,7 +24,7 @@ type CreateTaskResponse TaskDTOResponse
 // @Accept         json
 // @Produce        json
 // @Param          request body CreateTaskRequest true           "CreateTask тело запроса"
-// @Success        201 {object} CreateTaskResponse               "Успешно созданный пользователь"
+// @Success        201 {object} CreateTaskResponse               "Успешно созданная задача"
 // @Failure        400 {object} core_http_response.ErrorResponse "Bad request"
 // @Failure        404 {object} core_http_response.ErrorResponse "Author not found"
 // @Failure        500 {object} core_http_response.ErrorResponse "Internal server error"
