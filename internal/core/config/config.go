@@ -3,13 +3,11 @@ package core_config
 import (
 	"fmt"
 	"os"
-	"strings"
 	"time"
 )
 
 type Config struct {
-	TimeZone       *time.Location
-	AllowedOrigins []string
+	TimeZone *time.Location
 }
 
 func NewConfig() (*Config, error) {
@@ -23,25 +21,9 @@ func NewConfig() (*Config, error) {
 		return nil, fmt.Errorf("load time zone: %s: %w", tz, err)
 	}
 
-	origins := parseList(os.Getenv("CORS_ALLOWED_ORIGINS"))
-
 	return &Config{
-		TimeZone:       zone,
-		AllowedOrigins: origins,
+		TimeZone: zone,
 	}, nil
-}
-
-func parseList(raw string) []string {
-	var result []string
-
-	for _, item := range strings.Split(raw, ",") {
-		item = strings.TrimSpace(item)
-		if item != "" {
-			result = append(result, item)
-		}
-	}
-
-	return result
 }
 
 func NewConfigMust() *Config {
