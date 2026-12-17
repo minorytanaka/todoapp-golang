@@ -11,12 +11,6 @@ type Config struct {
 }
 
 func NewConfig() (*Config, error) {
-	/*
-		- UTC
-		- Europe/Berlin
-		- America/New_York
-	*/
-
 	tz := os.Getenv("TIME_ZONE")
 	if tz == "" {
 		tz = "UTC"
