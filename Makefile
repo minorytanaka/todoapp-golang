@@ -13,7 +13,7 @@ env-cleanup:
 	@read -p "Очистить все volume файлы окружения? [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
 		docker compose down todoapp-postgres todoapp-redis postgres-port-forwarder redis-port-forwarder && \
-		docker volume rm todoapp-pgdata && \
+		docker volume rm todoapp-pgdata todoapp-redisdata && \
 		echo "Файлы окружения очищены"; \
 	else \
 		echo "Очистка окружения отменена"; \
