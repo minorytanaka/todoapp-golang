@@ -146,7 +146,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "201": {
-                        "description": "Успешно созданный пользователь",
+                        "description": "Успешно созданная задача",
                         "schema": {
                             "$ref": "#/definitions/internal_features_tasks_transport_http.CreateTaskResponse"
                         }
