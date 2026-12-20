@@ -11,11 +11,13 @@ import (
 	core_config "github.com/minorytanaka/todoapp-golang/internal/core/config"
 	core_logger "github.com/minorytanaka/todoapp-golang/internal/core/logger"
 	core_pgx_pool "github.com/minorytanaka/todoapp-golang/internal/core/repository/postgres/pool/pgx"
+	core_goredis_pool "github.com/minorytanaka/todoapp-golang/internal/core/repository/redis/pool/goredis"
 	core_http_middleware "github.com/minorytanaka/todoapp-golang/internal/core/transport/http/middleware"
 	core_http_server "github.com/minorytanaka/todoapp-golang/internal/core/transport/http/server"
 	statistics_postgres_repository "github.com/minorytanaka/todoapp-golang/internal/features/statistics/repository/postgres"
 	statistics_service "github.com/minorytanaka/todoapp-golang/internal/features/statistics/service"
 	statistics_transport_http "github.com/minorytanaka/todoapp-golang/internal/features/statistics/transport/http"
+	tasks_cached_repository "github.com/minorytanaka/todoapp-golang/internal/features/tasks/repository/cached"
 	tasks_postgres_repository "github.com/minorytanaka/todoapp-golang/internal/features/tasks/repository/postgres"
 	tasks_service "github.com/minorytanaka/todoapp-golang/internal/features/tasks/service"
 	tasks_transport_http "github.com/minorytanaka/todoapp-golang/internal/features/tasks/transport/http"
@@ -61,13 +63,21 @@ func main() {
 	}
 	defer pool.Close()
 
+	logger.Debug("initializing redis connection pool")
+	redisPool, err := core_goredis_pool.NewPool(ctx, core_goredis_pool.NewConfigMust())
+	if err != nil {
+		logger.Fatal("failed to init redis connection pool", zap.Error(err))
+	}
+	defer redisPool.Close()
+
 	logger.Debug("initializing feature", zap.String("feature", "users"))
 	usersRepository := users_postgres_repository.NewUsersRepository(pool)
 	usersService := users_service.NewUsersService(usersRepository)
 	usersTransportHTTP := users_transport_http.NewUsersHTTPHandler(usersService)
 
 	logger.Debug("initializing feature", zap.String("feature", "tasks"))
-	tasksRepository := tasks_postgres_repository.NewTasksRepository(pool)
+	tasksPostgresRepository := tasks_postgres_repository.NewTasksRepository(pool)
+	tasksRepository := tasks_cached_repository.NewCachedRepository(redisPool, tasksPostgresRepository)
 	tasksService := tasks_service.NewTasksService(tasksRepository)
 	tasksTransportHTTP := tasks_transport_http.NewTasksHTTPHandler(tasksService)
 

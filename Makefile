@@ -4,26 +4,26 @@ export
 export PROJECT_ROOT=${shell pwd}
 
 env-up:
-	@docker compose up -d todoapp-postgres
+	@docker compose up -d todoapp-postgres todoapp-redis
 
 env-down:
-	@docker compose down todoapp-postgres port-forwarder
+	@docker compose down todoapp-postgres todoapp-redis postgres-port-forwarder redis-port-forwarder
 
 env-cleanup:
 	@read -p "Очистить все volume файлы окружения? [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
-		docker compose down todoapp-postgres port-forwarder && \
-		docker volume rm todoapp-pgdata && \
+		docker compose down todoapp-postgres todoapp-redis postgres-port-forwarder redis-port-forwarder && \
+		docker volume rm todoapp-pgdata todoapp-redisdata && \
 		echo "Файлы окружения очищены"; \
 	else \
 		echo "Очистка окружения отменена"; \
 	fi
 
 env-port-forward:
-	@docker compose up -d port-forwarder
+	@docker compose up -d postgres-port-forwarder redis-port-forwarder
 
 env-port-close:
-	@docker compose down port-forwarder
+	@docker compose down postgres-port-forwarder redis-port-forwarder
 
 migrate-create:
 	@if [ -z "$(seq)" ]; then \
@@ -64,6 +64,7 @@ logs-cleanup:
 todoapp-run:
 	@export LOGGER_FOLDER="${PROJECT_ROOT}/out/logs" && \
 	export POSTGRES_HOST=localhost && \
+	export REDIS_HOST=localhost && \
 	go mod tidy && \
 	go run "${PROJECT_ROOT}/cmd/todoapp/main.go"
 
